@@ -3,6 +3,7 @@
     padding: 0;
     box-sizing: border-box;
     font-family: Georgia, 'Times New Roman', Times, serif;
+    letter-spacing: 1px;
 }
 
 :root {
@@ -10,4 +11,5 @@
     --primary-color: #f5f8ff;
     --secondary-color: #538cf5;
     --nav-bgcolor: #A1D3A3;
+    --seconday-font-color: #777a7a;
 }

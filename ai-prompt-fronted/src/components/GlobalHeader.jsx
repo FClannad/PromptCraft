@@ -4,7 +4,7 @@ export default function Navbar() {
         <div id='GlobalHeader'>
             <div className='logo'>
                 <img src="/src/assets/logo.jpg" alt="logo" className='logo-img' />
-                <div className='logo-title'>ai prompt</div>
+                <div className='logo-title'>AI Prompt</div>
             </div>
             <div className='nav'>
 
@@ -24,8 +24,10 @@ export default function Navbar() {
                 </div>
             </div>
             <div className='user'>
-                <div>用户头像</div>
-                <div>高桥凉介</div>
+                <div className='user-info'>
+                    <img src="/src/assets/ADMIN.webp" alt="user-avatar" className='user-avatar' />
+                    <div className='username'>高桥凉介</div>
+                </div>
             </div>
         </div >
     )

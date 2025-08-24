@@ -1,0 +1,158 @@
+#home {
+    width: 100%;
+    min-height: calc(100vh - 68px - 68px);
+    background-color: #f8f8f8;
+}
+
+#home .description {
+    width: 100%;
+    height: 20rem;
+    background-color: var(--primary-color);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#home .description .description-title {
+    margin-top: 2rem;
+    color: var(--secondary-color);
+    font-weight: bolder;
+    font-size: 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+}
+
+#home .description-content {
+    width: 50%;
+    margin-top: 1rem;
+    line-height: 1.9;
+}
+
+#home .button-group {
+    width: 200px;
+    margin-top: 2rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+#home .tips {
+    margin-top: 2rem;
+}
+
+#home .tips .tips-icon {
+    vertical-align: top;
+}
+
+#home .tips .tips-text {
+    margin-left: 5px;
+    font-size: 14px;
+    color: var(--seconday-font-color);
+}
+
+#home .maker {
+    width: 60%;
+    min-height: 20rem;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px #ccc;
+    border-radius: 10px;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#home .maker .maker-title-text {
+    margin-left: 0.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#home .maker .maker-title .maker-subtitle-text {
+    margin-top: 0.5rem;
+    font-size: 12px;
+}
+
+#home .maker .maker-title-icon {
+    vertical-align: middle;
+}
+
+#home .maker .maker-title-content {
+    margin-top: 1rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+#home .maker .maker-title-content .left-title-text {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    padding-right: 2rem;
+}
+
+#home .maker .maker-title-content .right-title-text {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    padding-left: 2rem;
+}
+
+#home .maker .maker-content {
+    width: 100%;
+    margin-top: 0.5rem;
+    min-height: 15rem;
+
+    display: flex;
+}
+
+#home .maker .maker-content .left-content {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    flex: 1;
+    background-color: #efefef;
+    margin-right: 2rem;
+    padding: 10px;
+    outline: none;
+    resize: none;
+    border-radius: 5px;
+    border: 1px solid #f7f5f5;
+    transition: all 0.3s ease;
+}
+
+#home .maker .maker-content .left-content:hover {
+    border: 1px solid rgb(87, 206, 239);
+}
+
+#home .right-content {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    flex: 1;
+    background-color: #efefef;
+    margin-left: 2rem;
+    padding: 10px;
+    outline: none;
+    resize: none;
+    border-radius: 5px;
+    border: 1px solid #f7f5f5;
+    transition: all 0.3s ease;
+}
+
+#home .right-content:hover {
+    border: 1px solid rgb(87, 206, 239);
+}
+
+#home .maker-button {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+#home .maker-description-text {
+    font-size: 12px;
+    line-height: 1.5;
+    color: #646363;
+}
