@@ -1,0 +1,29 @@
+.footer {
+    background-color: var(--primary-color);
+}
+
+.links {
+    display: flex;
+    justify-content: center;
+    padding-top: 20px;
+}
+
+.link {
+    margin: 0 10px;
+    text-decoration: none;
+    color: var(--font-color);
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.link:hover {
+    color: #007bff;
+}
+
+.copyright {
+    text-align: center;
+    padding: 10px 0;
+    font-size: 12px;
+    color: #999;
+}
