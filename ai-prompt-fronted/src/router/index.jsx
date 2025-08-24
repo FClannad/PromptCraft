@@ -9,6 +9,7 @@ import About from '../pages/About.jsx'
 import Login from '../pages/user/Login.jsx'
 import Register from '../pages/user/Register.jsx'
 import NotFound from '../pages/NotFound.jsx' // 新增导入
+import Dict from '../pages/Dict.jsx'
 
 // 2. 创建路由配置
 const router = createBrowserRouter(
@@ -17,6 +18,7 @@ const router = createBrowserRouter(
             {/* 主布局路由 */}
             <Route element={<MainLayouts />}>
                 <Route index element={<Home />} />
+                <Route path="/dict" index element={<Dict />} />
                 <Route path="about" element={<About />} />
             </Route>
 

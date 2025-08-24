@@ -6,12 +6,14 @@
 
 #home .description {
     width: 100%;
-    height: 20rem;
+    height: 25rem;
     background-color: var(--primary-color);
 
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    position: relative;
 }
 
 #home .description .description-title {
@@ -51,6 +53,11 @@
 }
 
 #home .maker {
+    position: absolute;
+    z-index: 1000;
+    bottom: -20rem;
+
+
     width: 60%;
     min-height: 20rem;
     margin: 0 auto;
@@ -63,6 +70,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+
+    margin-bottom: 2rem;
 }
 
 #home .maker .maker-title-text {
