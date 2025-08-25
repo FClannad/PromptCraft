@@ -1,12 +1,45 @@
 import { Button } from "antd";
 import './Home.css'
 import { PoweroffOutlined } from '@ant-design/icons';
-import { useState } from "react";
+import { useRef, useState } from "react";
 export default function Home() {
 
 
     // 修复：根据按钮数量初始化对应长度的数组
     const [loadings, setLoadings] = useState([false]);
+
+    const inputRef = useRef(null);
+    const handleStartExpre = () => {
+        inputRef.current?.focus()
+        inputRef.current?.select()
+    }
+
+    const handleGoAbout = () => {
+        window.location.href = '/about'
+    }
+
+
+    const [inputText, setInputText] = useState('');
+    const [outputText, setOutputText] = useState('');
+
+    const doDelteInput = () => {
+        setInputText('');
+    }
+
+    const doDelteOutput = () => {
+        setOutputText('');
+    }
+
+
+    const handleInputChange = (e) => {
+        setInputText(e.target.value);
+    }
+
+    const handleoutputChange = (e) => {
+        setOutputText(e.target.value)
+    }
+
+
 
     const enterLoading = (index) => {
         console.log('Start loading:', index);
@@ -21,11 +54,14 @@ export default function Home() {
             setLoadings((prevLoadings) => {
                 const newLoadings = [...prevLoadings];
                 newLoadings[index] = false;
+
+                console.log(inputText);
+                setOutputText('这里是输出的内容')
+
                 return newLoadings;
             });
         }, 3000);
     };
-
 
     return (
         <div id="home">
@@ -33,8 +69,8 @@ export default function Home() {
                 <div className="description-title">AI提示词生成器-快速创建完美提示词</div>
                 <div className="description-content">为ChatGPT、Claude、Gemini等AI模型生成优化提示词,运用先进提示词工程技术,将您的想法转化为强大的提示词,每次都能获得更好的AI回答效果</div>
                 <div className="button-group">
-                    <Button type="primary">立即体验</Button>
-                    <Button >了解更多</Button>
+                    <Button type="primary" onClick={handleStartExpre}>立即体验</Button>
+                    <Button onClick={handleGoAbout}>了解更多</Button>
                 </div>
                 <div className="tips">
                     <img src="/src/assets/礼物.png" alt="礼物" width={16} className="tips-icon" />
@@ -52,26 +88,35 @@ export default function Home() {
                     <div className="maker-title-content">
                         <div className="left-title-text">
                             <div>您的任务描述</div>
-                            <img src="/src/assets/删除.png" alt="delete" width={16} />
+                            <img src="/src/assets/删除.png" alt="delete" width={16} onClick={doDelteInput} />
                         </div>
                         <div className="right-title-text">
                             <span>优化后的提示词</span>
-                            <img src="/src/assets/删除.png" alt="delete" width={16} />
+                            <img src="/src/assets/删除.png" alt="delete" width={16} onClick={doDelteOutput} />
                         </div>
                     </div>
 
                     <div className="maker-content">
-                        <textarea className="left-content" type="text" placeholder="请输入您的原始任务提示词,例如：写一份快速排序的c++代码">
-                            {/* <div className="maker-description-text">
+                        <textarea className="left-content"
+                            ref={inputRef}
+                            value={inputText} type="text"
+                            onChange={handleInputChange}
+                            placeholder="请输入您的原始任务提示词,例如：写一份快速排序的c++代码"
+                        />
+                        {/* <div className="maker-description-text">
                             请输入您的原始任务提示词,例如：写一份快速排序的c++代码
                         </div> */}
-                        </textarea>
 
-                        <textarea className="right-content" placeholder="优化后的提示词将在这里显示" >
-                            {/* <div className="maker-description-text">
+
+                        <textarea
+                            className="right-content"
+                            value={outputText}
+                            onChange={handleoutputChange}
+                            placeholder="优化后的提示词将在这里显示"
+                        />
+                        {/* <div className="maker-description-text">
                             优化后的提示词将在这里显示
                         </div> */}
-                        </textarea>
                     </div>
 
                     <div className="maker-button">

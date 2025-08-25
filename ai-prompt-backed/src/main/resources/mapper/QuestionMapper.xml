@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.gaoqiao.gojback.demos.mapper.QuestionMapper">
+
+    <resultMap id="BaseResultMap" type="com.gaoqiao.aiprompt.demos.model.domain.Question">
+            <id property="id" column="id" />
+            <result property="userId" column="userId" />
+            <result property="questionName" column="questionName" />
+            <result property="hard" column="hard" />
+            <result property="tags" column="tags" />
+            <result property="submitNum" column="submitNum" />
+            <result property="acRate" column="acRate" />
+            <result property="timeLimit" column="timeLimit" />
+            <result property="memoryLimit" column="memoryLimit" />
+            <result property="stackLimit" column="stackLimit" />
+            <result property="description" column="description" />
+            <result property="inputDes" column="inputDes" />
+            <result property="outputDes" column="outputDes" />
+            <result property="successNum" column="successNum" />
+            <result property="errorNum" column="errorNum" />
+            <result property="isDelete" column="isDelete" />
+            <result property="createTime" column="createTime" />
+            <result property="updateTime" column="updateTime" />
+            <result property="editorTime" column="editorTime" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,questionName,hard,tags,submitNum,acRate,
+        timeLimit,memoryLimit,stackLimit,description,inputDes,userId,
+        outputDes,successNum,errorNum,isDelete,createTime,
+        updateTime,editorTime
+    </sql>
+</mapper>
