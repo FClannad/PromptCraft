@@ -1,10 +1,13 @@
-import { Button } from "antd";
+import { Button, message } from "antd";
 import './Home.css'
 import { PoweroffOutlined } from '@ant-design/icons';
 import { useRef, useState } from "react";
+import generateOutputText from "../api/GenerateController.js";
+
 export default function Home() {
 
 
+    const [messageApi, contextHolder] = message.useMessage();
     // 修复：根据按钮数量初始化对应长度的数组
     const [loadings, setLoadings] = useState([false]);
 
@@ -41,30 +44,45 @@ export default function Home() {
 
 
 
-    const enterLoading = (index) => {
-        console.log('Start loading:', index);
+    const enterLoading = async (index) => {
+        try {
+            setLoadings((pre) => {
+                const newLoadings = [...pre]
+                newLoadings[index] = true
+                return newLoadings
+            })
 
-        setLoadings((prevLoadings) => {
-            const newLoadings = [...prevLoadings];
-            newLoadings[index] = true;
-            return newLoadings;
-        });
+            const res = await generateOutputText(inputText)
+            if (res?.data?.code === 0) {
+                setOutputText(res.data.data)
+                messageApi.open({
+                    type: 'success',
+                    content: '生成成功',
+                })
 
-        setTimeout(() => {
-            setLoadings((prevLoadings) => {
-                const newLoadings = [...prevLoadings];
-                newLoadings[index] = false;
-
-                console.log(inputText);
-                setOutputText('这里是输出的内容')
-
-                return newLoadings;
-            });
-        }, 3000);
+            } else {
+                messageApi.open({
+                    type: 'error',
+                    content: '生成失败',
+                })
+            }
+        } catch (error) {
+            messageApi.open({
+                type: 'error',
+                content: '生成失败',
+            })
+        } finally {
+            setLoadings((pre) => {
+                const newLoadings = [...pre]
+                newLoadings[index] = false
+                return newLoadings
+            })
+        }
     };
 
     return (
         <div id="home">
+            {contextHolder}
             <div className="description">
                 <div className="description-title">AI提示词生成器-快速创建完美提示词</div>
                 <div className="description-content">为ChatGPT、Claude、Gemini等AI模型生成优化提示词,运用先进提示词工程技术,将您的想法转化为强大的提示词,每次都能获得更好的AI回答效果</div>

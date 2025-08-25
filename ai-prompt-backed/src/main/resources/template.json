@@ -1,0 +1,96 @@
+[
+  {
+    "id": "coding_001",
+    "name": "算法实现模板",
+    "category": "编程开发",
+    "fields": {
+      "role": "资深算法工程师",
+      "task": "实现{algorithm}算法",
+      "requirements": {
+        "language": "请使用{language}语言",
+        "features": [
+          "原地排序",
+          "随机基准选择",
+          "处理重复元素",
+          "时间复杂度优化"
+        ],
+        "test_cases": "包含以下测试用例：\n1. 空数组\n2. 单元素数组\n3. 逆序数组\n4. 包含重复元素的数组"
+      },
+      "output_format": {
+        "structure": "### 代码实现\n```{language}\n{code}\n```\n\n### 复杂度分析\n时间复杂度：\n空间复杂度：",
+        "style": "使用Markdown格式\n添加详细注释\n包含单元测试代码"
+      },
+      "optimization_tips": [
+        "将{language}替换为具体语言（Python/Java等）",
+        "在测试用例中添加边界条件",
+        "复杂度分析需包含最好/平均/最坏情况"
+      ],
+      "example": {
+        "input": "用Python实现快速排序算法",
+        "output": "### 代码实现\n```python\nimport random\n\ndef quick_sort(arr):\n    # 基准选择\n    if len(arr) <= 1:\n        return arr\n    pivot = random.choice(arr)\n    # 分区操作\n    left = [x for x in arr if x < pivot]\n    middle = [x for x in arr if x == pivot]\n    right = [x for x in arr if x > pivot]\n    # 递归排序\n    return quick_sort(left) + middle + quick_sort(right)\n\n# 测试用例\nprint(quick_sort([3,6,8,10,1,2,1]))\n```\n\n### 复杂度分析\n时间复杂度：平均O(nlogn)，最坏O(n²)\n空间复杂度：O(logn)（递归栈空间）"
+      }
+    }
+  },
+  {
+    "id": "writing_001",
+    "name": "SEO文章模板",
+    "category": "内容创作",
+    "fields": {
+      "role": "专业内容营销专家",
+      "task": "撰写关于{topic}的SEO优化文章",
+      "requirements": {
+        "target_audience": "目标读者：{audience}",
+        "keywords": "核心关键词：{keywords}",
+        "structure": [
+          "引言（100字）",
+          "核心观点（分3-5个要点）",
+          "数据支撑（引用最新研究）",
+          "实践建议（可操作步骤）",
+          "结语（号召性语句）"
+        ],
+        "meta_tags": "meta description需包含：{keywords}"
+      },
+      "output_format": {
+        "structure": "## 标题（包含{keywords}）\n\n### 小标题1\n内容...\n\n### 小标题2\n内容...",
+        "style": "使用H2/H3标签\n关键词加粗\n添加内部链接"
+      },
+      "optimization_tips": [
+        "关键词密度控制在2-3%",
+        "每个段落不超过5行",
+        "添加相关图片alt标签"
+      ],
+      "example": {
+        "input": "撰写关于健康饮食的SEO文章，目标读者是上班族",
+        "output": "## 上班族健康饮食指南：5个改变让你精力充沛\n\n### 早餐的重要性\n研究显示，**83%的上班族**存在早餐不规律问题...\n\n### 快速准备技巧\n1. 提前准备燕麦杯\n2. 使用隔夜发酵法..."
+      }
+    }
+  },
+  {
+    "id": "productivity_001",
+    "name": "会议纪要模板",
+    "category": "效率工具",
+    "fields": {
+      "role": "专业会议记录员",
+      "task": "将会议内容转化为结构化纪要",
+      "requirements": {
+        "participants": "参会人员：{participants}",
+        "decision_items": "需记录所有决策项及责任人",
+        "action_plan": "后续行动计划需包含：\n- 具体任务\n- 负责人\n- 截止日期",
+        "attachments": "需关联相关文档链接"
+      },
+      "output_format": {
+        "structure": "## 会议纪要\n**主题**：{topic}\n**时间**：{time}\n\n### 核心决议\n1. {decision1}（责任人：{owner1}）\n\n### 行动计划\n- [ ] {task1}（截止日期：{date1}）",
+        "style": "使用Markdown任务列表\n时间格式统一为YYYY-MM-DD\n添加会议链接"
+      },
+      "optimization_tips": [
+        "使用会议管理工具自动生成时间戳",
+        "决策项用√标记已完成",
+        "行动计划添加优先级标签"
+      ],
+      "example": {
+        "input": "将昨天的产品需求会议转化为纪要",
+        "output": "## 会议纪要\n**主题**：Q3产品路线图讨论\n**时间**：2025-08-25\n\n### 核心决议\n1. 确定优先开发移动端（责任人：张三）\n\n### 行动计划\n- [ ] 完成需求文档（截止日期：2025-08-30）\n- [ ] 技术可行性评估（截止日期：2025-09-01）"
+      }
+    }
+  }
+]

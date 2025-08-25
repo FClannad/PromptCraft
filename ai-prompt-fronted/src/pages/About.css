@@ -1,0 +1,69 @@
+#about {
+    width: 100%;
+    min-height: calc(100vh - 68px - 68px);
+    background-color: #f8f8f8;
+}
+
+#about .description {
+    width: 100%;
+    height: 25rem;
+    background-color: var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+#about .description .description-title {
+    margin-top: 2rem;
+    color: var(--secondary-color);
+    font-weight: bolder;
+    font-size: 36px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#about .description-content {
+    width: 50%;
+    margin-top: 1rem;
+    line-height: 1.9;
+    text-align: center;
+
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#about .creator-info {
+    margin-top: 2rem;
+    font-size: 16px;
+    line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+#about .note {
+    margin-top: 2rem;
+    font-size: 14px;
+    color: #666;
+}
+
+#about .maker {
+    position: absolute;
+    z-index: 1000;
+    bottom: -20rem;
+    width: 60%;
+    min-height: 20rem;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 10px #ccc;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 2rem;
+}
+
+#about .maker-content {
+    line-height: 1.8;
+    margin-top: 1rem;
+}
+
+#about .button-group {
+    margin-top: 2rem;
+}
