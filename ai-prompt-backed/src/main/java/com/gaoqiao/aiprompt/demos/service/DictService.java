@@ -1,7 +1,9 @@
 package com.gaoqiao.aiprompt.demos.service;
 
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.gaoqiao.aiprompt.demos.model.domain.Dict;
+import com.gaoqiao.aiprompt.demos.model.dto.dict.DictQueryRequest;
 
 /**
 * @author Administrator
@@ -10,4 +12,5 @@ import com.gaoqiao.aiprompt.demos.model.domain.Dict;
 */
 public interface DictService extends IService<Dict> {
 
+    QueryWrapper<Dict> getQueryWrapper(DictQueryRequest dictQueryRequest);
 }

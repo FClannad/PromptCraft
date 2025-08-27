@@ -57,25 +57,7 @@ public class DictAddRequest implements Serializable {
      */
     @TableField(value = "templateKeys")
     private String templateKeys;
-
-    /**
-     * 创建时间
-     */
-    @TableField(value = "createTime")
-    private Date createTime;
-
-    /**
-     * 更新时间
-     */
-    @TableField(value = "updateTime")
-    private Date updateTime;
-
-    /**
-     * 是否删除
-     */
-    @TableField(value = "isDelete")
-    private Integer isDelete;
-
+    
     @TableField(exist = false)
     private static final long serialVersionUID = 1L;
 }
