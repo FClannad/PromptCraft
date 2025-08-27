@@ -85,6 +85,13 @@
     color: var(--primary-color);
 }
 
+#dict .ant-modal-content .ant-modal-body .form-item {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+}
+
+
 /* 响应式调整 */
 @media (max-width: 768px) {
     #dict .prompt-grid {

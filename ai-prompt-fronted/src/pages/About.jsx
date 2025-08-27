@@ -24,9 +24,9 @@ export default function About() {
 
                 <div className="maker">
                     <div className="description-content">
-                        <h3>为什么创建这个网站？</h3>
+                        <h3>为什么开发这个项目？</h3>
                         <div className="maker-content">
-                            <p>在使用AI工具时，我发现自己经常懒得优化提示词，</p>
+                            <p>在使用AI工具时，我自己经常懒得优化提示词，</p>
                             <p>搜索网络上的现成工具后发现没有真正好用的AI提示词生成工具，</p>
                             <p>GitHub和Gitee上也没有符合我需求的解决方案，</p>
                             <p>于是决定自己开发这个工具。</p>

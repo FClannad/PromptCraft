@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Input, Tabs, Card, Tag, Button, Pagination } from "antd";
+import { Input, Tabs, Card, Tag, Button, Pagination, Modal } from "antd";
 import { SearchOutlined } from '@ant-design/icons';
 import './Dict.css';
 
@@ -9,9 +9,111 @@ const { Meta } = Card;
 // 扩展的提示词数据
 const promptCategories = [
     {
+        key: 'all',
+        name: '全部',
+        prompts: [
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码解释',
+                description: '解释给定代码的功能和逻辑',
+                tags: ['分析', '理解'],
+                content: '请解释以下{语言}代码的功能和实现逻辑:\n{代码}'
+            },
+            {
+                title: '代码调试',
+                description: '帮助查找和修复代码中的错误',
+                tags: ['错误', '修复'],
+                content: '以下{语言}代码有问题:\n{代码}\n请帮我找出错误并修复'
+            },
+            {
+                title: '算法实现',
+                description: '实现特定算法的代码',
+                tags: ['数据结构', '优化'],
+                content: '请用{语言}实现{算法名称}算法，要求{要求}'
+            },
+            {
+                title: 'API文档',
+                description: '生成API接口文档',
+                tags: ['文档', 'REST'],
+                content: '请为以下{语言}代码生成API文档:\n{代码}'
+            },
+            {
+                title: '单元测试',
+                description: '为代码生成单元测试',
+                tags: ['测试', '质量'],
+                content: '请为以下{语言}代码编写单元测试:\n{代码}'
+            }
+        ]
+    },
+    {
         key: 'coding',
         name: '编程开发',
         prompts: [
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
+            {
+                title: '代码生成',
+                description: '生成各种编程语言的代码片段',
+                tags: ['Python', 'JavaScript', 'Java'],
+                content: '请用{语言}编写一个{功能}的代码，要求{要求}'
+            },
             {
                 title: '代码生成',
                 description: '生成各种编程语言的代码片段',
@@ -154,17 +256,52 @@ const promptCategories = [
     }
 ];
 
+
 export default function Dict() {
+
     const [currentPage, setCurrentPage] = useState(1);
-    const pageSize = 6; // 每页显示6个卡片
+    const pageSize = 8; // 每页显示6个卡片
 
     const getCurrentPagePrompts = (prompts) => {
         const startIndex = (currentPage - 1) * pageSize;
         return prompts.slice(startIndex, startIndex + pageSize);
     };
 
+
+    //使用此模板对话框
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const showModal = () => {
+        setIsModalOpen(true);
+    };
+    const handleOk = () => {
+        setIsModalOpen(false);
+    };
+    const handleCancel = () => {
+        setIsModalOpen(false);
+    };
+
     return (
         <div id="dict">
+            {/* 使用模板对话弹窗 */}
+            <div className='dict-modal'>
+                <Modal
+                    cancelText="取消"
+                    okText="确定"
+                    centered
+                    title="关键词替换"
+                    closable={{ 'aria-label': 'Custom Close Button' }}
+                    open={isModalOpen}
+                    onOk={handleOk}
+                    onCancel={handleCancel}
+                >
+                    <div className='form-item' style={{ marginTop: '1rem' }}>
+                        <label className='label'>标题:</label>
+                        <Input type="text" id="title" style={{ width: '60%', marginLeft: '1rem' }} />
+                    </div>
+                </Modal>
+            </div>
+
+
             <div className="dict-header">
                 <h1 className="dict-title">提示词库</h1>
                 <p className="dict-subtitle">探索经典高效的AI提示词模板</p>
@@ -179,8 +316,9 @@ export default function Dict() {
                 </div>
             </div>
 
+
             <div className="dict-content">
-                <Tabs defaultActiveKey="coding" size="large">
+                <Tabs defaultActiveKey="all" size="large">
                     {promptCategories.map(category => (
                         <TabPane tab={category.name} key={category.key}>
                             <div className="prompt-grid">
@@ -190,7 +328,7 @@ export default function Dict() {
                                         className="prompt-card"
                                         hoverable
                                         actions={[
-                                            <Button type="primary" ghost>使用此模板</Button>
+                                            <Button type="primary" ghost onClick={showModal}>使用此模板</Button>
                                         ]}
                                     >
                                         <Meta
