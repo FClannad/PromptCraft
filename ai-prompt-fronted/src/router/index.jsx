@@ -10,6 +10,7 @@ import Login from '../pages/user/Login.jsx'
 import Register from '../pages/user/Register.jsx'
 import NotFound from '../pages/NotFound.jsx' // 新增导入
 import Dict from '../pages/Dict.jsx'
+import UserInfo from '../pages/UserInfo.jsx'
 
 // 2. 创建路由配置
 const router = createBrowserRouter(
@@ -19,12 +20,12 @@ const router = createBrowserRouter(
             <Route element={<MainLayouts />}>
                 <Route index element={<Home />} />
                 <Route path="/dict" index element={<Dict />} />
-                <Route path="about" element={<About />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/user/info" element={<UserInfo />} />
             </Route>
 
             {/* 用户布局路由 */}
             <Route path="/user" element={<UserLayouts />}>
-                <Route index element={<Login />} />
                 <Route path="login" element={<Login />} />
                 <Route path="register" element={<Register />} />
             </Route>
