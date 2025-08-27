@@ -1,0 +1,30 @@
+#userLayout {
+    width: 100%;
+    height: 100%;
+    background-image: url('/public/bh.jpg');
+    opacity: 0.8;
+    background-size: cover;
+}
+
+#userLayout .header {
+    height: 30vh;
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#userLayout .header .logo {
+    border-radius: 10px;
+}
+
+#userLayout .header .title {
+    font-size: 28px;
+    color: black;
+    font-weight: bold;
+    margin-top: 2rem;
+    letter-spacing: 2px;
+    color: rgb(8, 130, 236);
+}

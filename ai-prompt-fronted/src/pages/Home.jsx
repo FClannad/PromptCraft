@@ -27,6 +27,7 @@ export default function Home() {
 
     const doDelteInput = () => {
         setInputText('');
+        inputRef.current?.focus()
     }
 
     const doDelteOutput = () => {
@@ -36,6 +37,7 @@ export default function Home() {
 
     const handleInputChange = (e) => {
         setInputText(e.target.value);
+
     }
 
     const handleoutputChange = (e) => {
@@ -106,11 +108,11 @@ export default function Home() {
                     <div className="maker-title-content">
                         <div className="left-title-text">
                             <div>您的任务描述</div>
-                            <img src="/src/assets/删除.png" alt="delete" width={16} onClick={doDelteInput} />
+                            <img src="/src/assets/删除.png" alt="delete" width={20} onClick={doDelteInput} />
                         </div>
                         <div className="right-title-text">
                             <span>优化后的提示词</span>
-                            <img src="/src/assets/删除.png" alt="delete" width={16} onClick={doDelteOutput} />
+                            <img src="/src/assets/删除.png" alt="delete" width={20} onClick={doDelteOutput} />
                         </div>
                     </div>
 

@@ -1,8 +1,24 @@
 import './GlobalHeader.css'
 import { useNavigate } from 'react-router-dom';
+import { Button, Dropdown, message } from 'antd';
+import { userLogout } from '../api/user.js';
+import { useUserStore } from '../store/user.js';
+import { defaultAvatar } from '../constant/index.js';
 export default function Navbar() {
 
+    const user = useUserStore(state => state.user);
+    const isLogin = useUserStore(state => state.isLogin);
+    const hasHydrated = useUserStore(state => state._hasHydrated);
+
+    // 等待hydration完成
+    if (!hasHydrated) {
+        return <div>Loading...</div>; // 或返回骨架屏等
+    }
+
+
     const navigate = useNavigate();
+    const [messageApi, contextHolder] = message.useMessage();
+
 
     const navCOntent = [
         {
@@ -24,8 +40,45 @@ export default function Navbar() {
     ]
 
 
+    const handleLogout = async () => {
+        const res = await userLogout();
+
+        if (res?.data?.code === 0) {
+            messageApi.success('退出登录')
+            useUserStore.getState().logout();
+            setTimeout(() => {
+                navigate('/user/login', { replace: true })
+            }, 1000)
+        } else {
+            messageApi.error('退出登录失败')
+        }
+
+    }
+
+    const items = [
+        {
+            key: 'center',
+            label: (
+                <div onClick={() => navigate('/user/info')}>
+                    个人中心
+                </div>)
+        },
+        {
+            key: 'logout',
+            label: (
+                <div onClick={handleLogout}>
+                    退出登录
+                </div>
+            ),
+        },
+    ];
+
+
+
+
     return (
         <div id='GlobalHeader'>
+            {contextHolder}
             <div className='logo'>
                 <img src="/src/assets/logo.jpg" alt="logo" className='logo-img' />
                 <div className='logo-title'>AI Prompt</div>
@@ -57,10 +110,22 @@ export default function Navbar() {
                 </div> */}
             </div>
             <div className='user'>
-                <div className='user-info'>
-                    <img src="/src/assets/ADMIN.webp" alt="user-avatar" className='user-avatar' />
-                    <div className='username'>高桥凉介</div>
-                </div>
+
+                {
+                    isLogin ? (
+                        <Dropdown menu={{ items }} placement="bottom" arrow>
+                            <div className='user-info'>
+                                <img src={user.userAvatar || defaultAvatar} alt="user-avatar" className='user-avatar' />
+                                <div className='username'>{user.userName || '匿名'}</div>
+                            </div>
+                        </Dropdown>
+                    ) : (
+                        <Button className='user-info' type='primary' onClick={() => { navigate('/user/login') }}>
+                            登录
+                        </Button>
+                    )
+                }
+
             </div>
         </div >
     )
