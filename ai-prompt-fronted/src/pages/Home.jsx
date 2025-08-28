@@ -1,11 +1,15 @@
 import { Button, message } from "antd";
 import './Home.css'
 import { PoweroffOutlined } from '@ant-design/icons';
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import generateOutputText from "../api/GenerateController.js";
+import { useLocation } from "react-router-dom";
 
 export default function Home() {
 
+
+    // 在组件顶部新增状态
+    const [isAutoGenerating, setIsAutoGenerating] = useState(false);
 
     const [messageApi, contextHolder] = message.useMessage();
     // 修复：根据按钮数量初始化对应长度的数组
@@ -45,7 +49,6 @@ export default function Home() {
     }
 
 
-
     const enterLoading = async (index) => {
         try {
             setLoadings((pre) => {
@@ -81,6 +84,35 @@ export default function Home() {
             })
         }
     };
+
+    //接收数据发送请求
+    const location = useLocation()
+    const receivedData = location.state?.content;
+    console.log(receivedData);
+
+
+    // 新增 useEffect 处理路由参数
+    useEffect(() => {
+        if (receivedData) {
+            // 1. 填充输入框
+            setInputText(receivedData);
+
+            // 2. 标记需要自动生成
+            setIsAutoGenerating(true);
+        }
+    }, [receivedData]); // 依赖 receivedData 变化
+
+    // 新增 useEffect 处理自动生成
+    useEffect(() => {
+        if (isAutoGenerating && inputText) {
+            // 3. 调用生成方法（假设按钮索引为 1）
+            enterLoading(1);
+
+            // 4. 重置标记
+            setIsAutoGenerating(false);
+        }
+    }, [isAutoGenerating, inputText]); // 依赖自动生成标记和输入内容
+
 
     return (
         <div id="home">

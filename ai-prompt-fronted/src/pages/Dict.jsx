@@ -3,6 +3,7 @@ import { Input, Tabs, Card, Tag, Button, Pagination, Modal, message } from "antd
 import { SearchOutlined } from '@ant-design/icons';
 import './Dict.css';
 import { getCategories, getPromptList } from '../api/dict.js'
+import { useNavigate } from 'react-router-dom';
 
 const { Meta } = Card;
 const { messageApi } = message;
@@ -10,13 +11,13 @@ const { messageApi } = message;
 
 export default function Dict() {
 
-
+    const navigate = useNavigate()
     //使用此模板对话框
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const [usePrompt, setUsePrompt] = useState(null)
 
-    const [formData, setFormData] = useState([])
+    const [formData, setFormData] = useState({})
 
     const handleInputChange = (event) => {
         const { name, content } = event;
@@ -31,12 +32,36 @@ export default function Dict() {
         setUsePrompt(prompt)
         setIsModalOpen(true);
     };
-    const handleOk = () => {
+
+
+    const replaceKeyword = (content, keywords) => {
+        return content.replace(/\$\{(\w+)\}/g, (match, key) => {
+            return keywords[key] !== undefined ? keywords[key] : match;
+        });
+    };
+
+    const handleOk = async () => {
+        // 先进行替换操作（使用当前表单数据）
+        const templateContent = replaceKeyword(usePrompt.content, formData);
+
+        // 再清空表单
+        setFormData({});
+
+        // 后续操作
+        console.log(templateContent);
+        navigate('/', {
+            state: {
+                content: templateContent
+            }
+        })
+
+        setIsModalOpen(false);
+    };
+
+    const handleCancel = () => {
+        setFormData({});
         setIsModalOpen(false);
 
-    };
-    const handleCancel = () => {
-        setIsModalOpen(false);
     };
 
 
@@ -160,7 +185,7 @@ export default function Dict() {
                                     style={{ width: '75%' }}
                                     name={item}
                                     placeholder={`请输入${item}`}
-                                    value={formData[index]}
+                                    value={formData[item]}
                                     onChange={(e) => handleInputChange({ name: item, content: e.target.value })}
                                 />
                             </div>
