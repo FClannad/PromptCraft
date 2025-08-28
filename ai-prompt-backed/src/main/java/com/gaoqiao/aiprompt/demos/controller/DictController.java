@@ -92,7 +92,6 @@ public class DictController {
      * @param dictQueryRequest 查询请求参数
      */
     @PostMapping("/list/page/vo")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
     public BaseResponse<Page<Dict>> listDictByPage(@RequestBody DictQueryRequest dictQueryRequest) {
 
         ThrowUtils.throwIf(dictQueryRequest == null, ErrorCode.PARAMS_ERROR);

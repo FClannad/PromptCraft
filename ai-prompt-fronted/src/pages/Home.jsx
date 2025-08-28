@@ -7,7 +7,6 @@ import { useLocation } from "react-router-dom";
 
 export default function Home() {
 
-
     // 在组件顶部新增状态
     const [isAutoGenerating, setIsAutoGenerating] = useState(false);
 

@@ -77,7 +77,12 @@ public class UserController {
         BeanUtils.copyProperties(userAddRequest, user);
         // 默认密码 12345678
         final String DEFAULT_PASSWORD = "12345678";
+
         String encryptPassword = userService.getEncryptPassword(DEFAULT_PASSWORD);
+        if(user.getUserPassword() != null) {
+            encryptPassword = userService.getEncryptPassword(user.getUserPassword());
+        }
+
         user.setUserPassword(encryptPassword);
         boolean result = userService.save(user);
         ThrowUtils.throwIf(!result, ErrorCode.OPERATION_ERROR);

@@ -11,6 +11,8 @@ import Register from '../pages/user/Register.jsx'
 import NotFound from '../pages/NotFound.jsx' // 新增导入
 import Dict from '../pages/Dict.jsx'
 import UserInfo from '../pages/UserInfo.jsx'
+import UserManager from '../pages/admin/UserManager.jsx'
+import DictManager from '../pages/admin/DictManager.jsx'
 
 // 2. 创建路由配置
 const router = createBrowserRouter(
@@ -22,6 +24,8 @@ const router = createBrowserRouter(
                 <Route path="/dict" index element={<Dict />} />
                 <Route path="/about" element={<About />} />
                 <Route path="/user/info" element={<UserInfo />} />
+                <Route path="/user/manager" element={<UserManager />} />
+                <Route path="/dict/manager" element={<DictManager />} />
             </Route>
 
             {/* 用户布局路由 */}

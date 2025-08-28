@@ -36,6 +36,16 @@ export default function Navbar() {
             title: '关于',
             icon: '/src/assets/关于.png',
             path: '/about'
+        },
+        {
+            title: '用户管理',
+            icon: '/src/assets/用户.png',
+            path: '/user/manager'
+        },
+        {
+            title: '模板管理',
+            icon: '/src/assets/模板.png',
+            path: '/dict/manager'
         }
     ]
 
