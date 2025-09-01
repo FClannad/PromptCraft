@@ -13,7 +13,6 @@ import Dict from '../pages/Dict.jsx'
 import UserInfo from '../pages/UserInfo.jsx'
 import UserManager from '../pages/admin/UserManager.jsx'
 import DictManager from '../pages/admin/DictManager.jsx'
-
 // 2. 创建路由配置
 const router = createBrowserRouter(
     createRoutesFromElements(

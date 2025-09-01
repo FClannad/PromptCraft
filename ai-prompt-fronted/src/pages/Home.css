@@ -58,7 +58,7 @@
     bottom: -20rem;
 
 
-    width: 60%;
+    width: 80%;
     min-height: 20rem;
     margin: 0 auto;
     background-color: #fff;
@@ -164,4 +164,8 @@
     font-size: 12px;
     line-height: 1.5;
     color: #646363;
+}
+
+#home .copy-button:hover {
+    border: 1px solid rgb(8, 174, 234);
 }

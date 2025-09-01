@@ -1,6 +1,6 @@
 import { Button, message } from "antd";
 import './Home.css'
-import { PoweroffOutlined } from '@ant-design/icons';
+import { PoweroffOutlined, CopyOutlined } from '@ant-design/icons';
 import { useEffect, useRef, useState } from "react";
 import generateOutputText from "../api/GenerateController.js";
 import { useLocation } from "react-router-dom";
@@ -48,6 +48,16 @@ export default function Home() {
     }
 
 
+    //是否可以复制、加载状态
+    const [isCopy, setIsCopy] = useState(false);
+    const handleCopy = () => {
+        navigator.clipboard.writeText(outputText)
+        messageApi.open({
+            type: 'success',
+            content: '复制成功',
+        })
+    }
+
     const enterLoading = async (index) => {
         try {
             setLoadings((pre) => {
@@ -63,7 +73,7 @@ export default function Home() {
                     type: 'success',
                     content: '生成成功',
                 })
-
+                setIsCopy(true)
             } else {
                 messageApi.open({
                     type: 'error',
@@ -115,7 +125,11 @@ export default function Home() {
 
     return (
         <div id="home">
+
+            {/* 消息提示弹窗 */}
             {contextHolder}
+
+            {/* 网站描述标题和内容 */}
             <div className="description">
                 <div className="description-title">AI提示词生成器-快速创建完美提示词</div>
                 <div className="description-content">为ChatGPT、Claude、Gemini等AI模型生成优化提示词,运用先进提示词工程技术,将您的想法转化为强大的提示词,每次都能获得更好的AI回答效果</div>
@@ -129,6 +143,7 @@ export default function Home() {
                 </div>
 
 
+                {/* 生成器部分 */}
                 <div className="maker">
                     <div className="maker-title">
                         <img src="/src/assets/雪花.png" alt="雪花" width={28} className="maker-title-icon" />
@@ -154,9 +169,6 @@ export default function Home() {
                             onChange={handleInputChange}
                             placeholder="请输入您的原始任务提示词,例如：写一份快速排序的c++代码"
                         />
-                        {/* <div className="maker-description-text">
-                            请输入您的原始任务提示词,例如：写一份快速排序的c++代码
-                        </div> */}
 
 
                         <textarea
@@ -165,12 +177,24 @@ export default function Home() {
                             onChange={handleoutputChange}
                             placeholder="优化后的提示词将在这里显示"
                         />
-                        {/* <div className="maker-description-text">
-                            优化后的提示词将在这里显示
-                        </div> */}
+
                     </div>
 
                     <div className="maker-button">
+                        {
+                            isCopy ? (
+                                <Button
+                                    className="copy-button"
+                                    style={{ background: '#86ec92', marginRight: '2rem' }}
+                                    icon={<CopyOutlined />}
+                                    onClick={handleCopy}
+                                >
+                                    复制提示词
+                                </Button>
+                            ) : (
+                                <></>
+                            )
+                        }
                         <Button
                             type="primary"
                             icon={<PoweroffOutlined />}
