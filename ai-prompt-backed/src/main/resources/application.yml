@@ -1,26 +1,26 @@
 server:
   port: 8080
   servlet:
-    context-path: /api
+    context-path: /
     session:
       cookie:
         max-age: 64800
 spring:
   application:
-    name: aiprompt-back
+    name: promptcraft-backend
   datasource:
     username: root
-    password: 123456
-    url: jdbc:mysql://localhost:3306/aiprompt
-  session:
-    store-type: redis
-    timeout: 64800
-  # Redis 配置
-  redis:
-    database: 10
-    host: 127.0.0.1
-    port: 6379
-    timeout: 5000
+    password: 2004
+    url: jdbc:mysql://localhost:3306/promptcraft
+  # session:
+  #   store-type: redis
+  #   timeout: 64800
+  # Redis 配置 (暂时禁用)
+  # redis:
+  #   database: 10
+  #   host: 127.0.0.1
+  #   port: 6379
+  #   timeout: 5000
 
   profiles:
     active: local
@@ -50,3 +50,8 @@ mybatis-plus:
       logic-delete-field: isDelete # 全局逻辑删除的实体字段名
       logic-delete-value: 1 # 逻辑已删除值（默认为 1）
       logic-not-delete-value: 0 # 逻辑未删除值（默认为 0）
+
+# AI模型配置
+api:
+  key: "c0caa0c6b6164feea51e7c6dc4800b76.3VlyCD5XtuR83SHA"  # 请替换为实际的API密钥
+  url: "https://open.bigmodel.cn/api/paas/v4/chat/completions"  # 智谱AI API地址

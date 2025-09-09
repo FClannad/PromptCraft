@@ -2,11 +2,11 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
-    <groupId>com.gaoqiao</groupId>
-    <artifactId>ai-prompt-backed</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>ai-prompt-back</name>
-    <description>ai-prompt-back</description>
+    <groupId>com.promptcraft</groupId>
+    <artifactId>promptcraft-backend</artifactId>
+    <version>1.0.0-SNAPSHOT</version>
+    <name>PromptCraft Backend</name>
+    <description>PromptCraft - AI Prompt Optimization Tool Backend</description>
     <properties>
         <java.version>1.8</java.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -41,7 +41,7 @@
         <dependency>
             <groupId>com.github.ben-manes.caffeine</groupId>
             <artifactId>caffeine</artifactId>
-            <version>3.1.8</version>
+            <version>3.2.2</version>
         </dependency>
 
 
@@ -136,7 +136,6 @@
                 <version>${spring-boot.version}</version>
                 <configuration>
                     <mainClass>com.gaoqiao.aiprompt.AiPromptBackApplication</mainClass>
-                    <skip>true</skip>
                 </configuration>
                 <executions>
                     <execution>
