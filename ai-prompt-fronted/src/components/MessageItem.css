@@ -97,6 +97,77 @@
 
 .message-content-wrapper {
     position: relative;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    line-height: 1.6;
+}
+
+/* 模板消息样式 */
+.template-message {
+    background: linear-gradient(135deg, #f6f9fc 0%, #e9f4ff 100%);
+    border: 1px solid #d1ecf1;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 8px 0;
+}
+
+.template-message strong {
+    color: #0066cc;
+    font-weight: 600;
+}
+
+.template-message code {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 4px;
+    padding: 2px 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9em;
+    color: #d63384;
+}
+
+.template-message pre {
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 6px;
+    padding: 12px;
+    margin: 8px 0;
+    overflow-x: auto;
+}
+
+.template-message pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #333;
+    font-size: 0.9em;
+    line-height: 1.4;
+}
+
+/* 黑夜模式下的模板样式 */
+body.dark-theme .template-message {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+    border-color: #4a5568;
+    color: #e2e8f0;
+}
+
+body.dark-theme .template-message strong {
+    color: #63b3ed;
+}
+
+body.dark-theme .template-message code {
+    background-color: #2d3748;
+    border-color: #4a5568;
+    color: #f687b3;
+}
+
+body.dark-theme .template-message pre {
+    background-color: #2d3748;
+    border-color: #4a5568;
+}
+
+body.dark-theme .template-message pre code {
+    color: #e2e8f0;
 }
 
 .copy-button {

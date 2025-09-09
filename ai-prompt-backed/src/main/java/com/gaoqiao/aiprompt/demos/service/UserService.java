@@ -25,6 +25,22 @@ public interface UserService extends IService<User> {
      * @return 新用户 id
      */
     long userRegister(String userAccount, String userPassword, String checkPassword);
+
+    /**
+     * 用户注册（完整版）
+     *
+     * @param userAccount     用户账户
+     * @param userPassword    用户密码
+     * @param checkPassword   校验密码
+     * @param userName        用户昵称
+     * @param email           邮箱
+     * @param phone           手机号
+     * @param gender          性别
+     * @param registerSource  注册来源
+     * @return 新用户 id
+     */
+    long userRegisterFull(String userAccount, String userPassword, String checkPassword,
+                         String userName, String email, String phone, Integer gender, String registerSource);
     public String getEncryptPassword(String userPassword);
 
     /**
@@ -84,5 +100,31 @@ public interface UserService extends IService<User> {
      * @return
      */
     boolean isAdmin(User user);
+
+    /**
+     * 更新用户个人信息
+     *
+     * @param userId 用户ID
+     * @param userName 用户昵称
+     * @param userAvatar 用户头像
+     * @param userProfile 用户简介
+     * @param email 邮箱
+     * @param phone 手机号
+     * @param gender 性别
+     * @param birthday 生日
+     * @return 是否更新成功
+     */
+    boolean updateUserProfile(Long userId, String userName, String userAvatar, String userProfile,
+                             String email, String phone, Integer gender, java.util.Date birthday);
+
+    /**
+     * 修改用户密码
+     *
+     * @param userId 用户ID
+     * @param oldPassword 原密码
+     * @param newPassword 新密码
+     * @return 是否修改成功
+     */
+    boolean changePassword(Long userId, String oldPassword, String newPassword);
 
 }

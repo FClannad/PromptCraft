@@ -1,10 +1,21 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Button } from "antd";
+import { useLocation } from "react-router-dom";
 import ChatContainer from "../components/ChatContainer";
 import './Home.css';
 
 export default function Home() {
     const [showChat, setShowChat] = useState(false);
+    const [templateInfo, setTemplateInfo] = useState(null);
+    const location = useLocation();
+
+    // 检查是否从模板页面跳转过来
+    useEffect(() => {
+        if (location.state?.template) {
+            setTemplateInfo(location.state);
+            setShowChat(true);
+        }
+    }, [location.state]);
 
     const handleStartChat = () => {
         setShowChat(true);
@@ -15,7 +26,7 @@ export default function Home() {
     }
 
     if (showChat) {
-        return <ChatContainer />;
+        return <ChatContainer templateInfo={templateInfo} />;
     }
 
     return (
@@ -32,22 +43,13 @@ export default function Home() {
                     <img src="/src/assets/礼物.png" alt="礼物" width={16} className="tips-icon" />
                     <span className="tips-text">免费提示词生成器可用</span>
                 </div>
-
-                {/* 功能介绍 */}
-                <div className="features">
-                    <div className="feature-item">
-                        <h3>🚀 流式对话</h3>
-                        <p>类似ChatGPT的对话体验，实时流式输出</p>
-                    </div>
-                    <div className="feature-item">
-                        <h3>🎯 智能优化</h3>
-                        <p>AI自动优化您的提示词，提升效果</p>
-                    </div>
-                    <div className="feature-item">
-                        <h3>💡 专业建议</h3>
-                        <p>基于提示词工程最佳实践</p>
+                
+                <div>
+                    <div >
+                            <p>感谢你的使用！</p>
                     </div>
                 </div>
+                
             </div>
         </div>
     )

@@ -6,10 +6,36 @@
     letter-spacing: 1px;
 }
 
-:root {
+/* 白天模式（默认） */
+body.light-theme, body {
     --font-color: #333;
     --primary-color: #f5f8ff;
     --secondary-color: #538cf5;
     --nav-bgcolor: #A1D3A3;
     --seconday-font-color: #777a7a;
+    --background-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #d9d9d9;
+    --card-background: #ffffff;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 黑夜模式 */
+body.dark-theme {
+    --font-color: #ffffff;
+    --primary-color: #1f1f1f;
+    --secondary-color: #177ddc;
+    --nav-bgcolor: rgba(23, 125, 220, 0.2);
+    --seconday-font-color: #cccccc;
+    --background-color: #141414;
+    --text-color: #ffffff;
+    --border-color: #434343;
+    --card-background: #262626;
+
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }

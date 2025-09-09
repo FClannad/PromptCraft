@@ -48,7 +48,21 @@ const MessageItem = ({ message, isLast, onTypingComplete }) => {
             // 完成的消息，直接显示
             return (
                 <div className="message-content-wrapper">
-                    {message.content}
+                    {message.isTemplate ? (
+                        // 模板消息使用特殊渲染
+                        <div className="template-message" dangerouslySetInnerHTML={{
+                            __html: message.content
+                                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                                .replace(/```([\s\S]*?)```/g, '<pre><code>$1</code></pre>')
+                                .replace(/`(.*?)`/g, '<code>$1</code>')
+                                .replace(/\n/g, '<br/>')
+                        }} />
+                    ) : (
+                        // 普通消息
+                        <div className="normal-message">
+                            {message.content}
+                        </div>
+                    )}
                 </div>
             );
         }

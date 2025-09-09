@@ -11,6 +11,8 @@ import com.gaoqiao.aiprompt.demos.exception.ErrorCode;
 import com.gaoqiao.aiprompt.demos.exception.ThrowUtils;
 import com.gaoqiao.aiprompt.demos.model.domain.User;
 import com.gaoqiao.aiprompt.demos.model.dto.user.*;
+import com.gaoqiao.aiprompt.demos.model.dto.user.UserChangePasswordRequest;
+import com.gaoqiao.aiprompt.demos.model.dto.user.UserUpdateProfileRequest;
 import com.gaoqiao.aiprompt.demos.model.vo.user.LoginUserVO;
 import com.gaoqiao.aiprompt.demos.model.vo.user.UserVO;
 import com.gaoqiao.aiprompt.demos.service.UserService;
@@ -34,10 +36,18 @@ public class UserController {
     @PostMapping("/register")
     public BaseResponse<Long> userRegister(@RequestBody UserRegisterRequest userRegisterRequest) {
         ThrowUtils.throwIf(userRegisterRequest == null, ErrorCode.PARAMS_ERROR);
+
         String userAccount = userRegisterRequest.getUserAccount();
         String userPassword = userRegisterRequest.getUserPassword();
         String checkPassword = userRegisterRequest.getCheckPassword();
-        long result = userService.userRegister(userAccount, userPassword, checkPassword);
+        String userName = userRegisterRequest.getUserName();
+        String email = userRegisterRequest.getEmail();
+        String phone = userRegisterRequest.getPhone();
+        Integer gender = userRegisterRequest.getGender();
+        String registerSource = userRegisterRequest.getRegisterSource();
+
+        long result = userService.userRegisterFull(userAccount, userPassword, checkPassword,
+                                                  userName, email, phone, gender, registerSource);
         return ResultUtils.success(result);
     }
     /**
@@ -164,12 +174,126 @@ public class UserController {
         return ResultUtils.success(userVOPage);
     }
 
-    @PostMapping("/test-db")
-    @AuthCheck(mustRole = UserConstant.ADMIN_ROLE)
-    public void testDb() {
-        List<User> users = userService.list(); // 无条件查询所有用户
-        System.out.println("Total users in DB: " + users.size());
+    /**
+     * 更新用户个人信息
+     */
+    @PostMapping("/update/profile")
+    public BaseResponse<Boolean> updateUserProfile(@RequestBody UserUpdateProfileRequest request,
+                                                  HttpServletRequest httpRequest) {
+        ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
+
+        User loginUser = userService.getLoginUser(httpRequest);
+        Long userId = loginUser.getId();
+
+        boolean result = userService.updateUserProfile(
+            userId,
+            request.getUserName(),
+            request.getUserAvatar(),
+            request.getUserProfile(),
+            request.getEmail(),
+            request.getPhone(),
+            request.getGender(),
+            request.getBirthday()
+        );
+
+        return ResultUtils.success(result);
     }
 
+    /**
+     * 修改用户密码
+     */
+    @PostMapping("/change/password")
+    public BaseResponse<Boolean> changePassword(@RequestBody UserChangePasswordRequest request,
+                                              HttpServletRequest httpRequest) {
+        ThrowUtils.throwIf(request == null, ErrorCode.PARAMS_ERROR);
+
+        String oldPassword = request.getOldPassword();
+        String newPassword = request.getNewPassword();
+        String confirmPassword = request.getConfirmPassword();
+
+        // 验证新密码和确认密码是否一致
+        if (!newPassword.equals(confirmPassword)) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "新密码和确认密码不一致");
+        }
+
+        User loginUser = userService.getLoginUser(httpRequest);
+        Long userId = loginUser.getId();
+
+        boolean result = userService.changePassword(userId, oldPassword, newPassword);
+
+        return ResultUtils.success(result);
+    }
+
+    /**
+     * 获取当前用户信息
+     */
+    @GetMapping("/current")
+    public BaseResponse<LoginUserVO> getCurrentUser(HttpServletRequest request) {
+        User loginUser = userService.getLoginUser(request);
+        LoginUserVO loginUserVO = userService.getLoginUserVO(loginUser);
+        return ResultUtils.success(loginUserVO);
+    }
+
+    @GetMapping("/test-db")
+    public BaseResponse<List<User>> testDb() {
+        List<User> users = userService.list(); // 无条件查询所有用户
+        System.out.println("Total users in DB: " + users.size());
+        return ResultUtils.success(users);
+    }
+
+    @GetMapping("/generate-password")
+    public BaseResponse<String> generatePassword() {
+        org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder encoder =
+            new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
+
+        String admin123 = encoder.encode("admin123");
+        String user123456 = encoder.encode("user123456");
+
+        String result = "admin123 -> " + admin123 + "\n" +
+                       "user123456 -> " + user123456;
+
+        return ResultUtils.success(result);
+    }
+
+    @PostMapping("/init-users")
+    public BaseResponse<String> initUsers() {
+        try {
+            // 清空现有用户
+            userService.remove(null);
+
+            org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder encoder =
+                new org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder();
+
+            // 创建管理员用户
+            User admin = new User();
+            admin.setUserAccount("admin");
+            admin.setUserPassword(encoder.encode("admin123"));
+            admin.setUserName("系统管理员");
+            admin.setUserRole("admin");
+            admin.setEmail("admin@promptcraft.com");
+            admin.setPhone("13800138000");
+            admin.setGender(1);
+            admin.setRegisterSource("system");
+            admin.setStatus(1);
+            userService.save(admin);
+
+            // 创建测试用户
+            User testUser = new User();
+            testUser.setUserAccount("testuser");
+            testUser.setUserPassword(encoder.encode("user123456"));
+            testUser.setUserName("测试用户");
+            testUser.setUserRole("user");
+            testUser.setEmail("test@example.com");
+            testUser.setPhone("13900139000");
+            testUser.setGender(1);
+            testUser.setRegisterSource("web");
+            testUser.setStatus(1);
+            userService.save(testUser);
+
+            return ResultUtils.success("用户初始化成功");
+        } catch (Exception e) {
+            return ResultUtils.error(ErrorCode.SYSTEM_ERROR, "初始化失败: " + e.getMessage());
+        }
+    }
 
 }

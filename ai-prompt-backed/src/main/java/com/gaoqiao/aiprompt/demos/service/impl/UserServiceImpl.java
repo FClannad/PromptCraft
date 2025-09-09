@@ -17,12 +17,14 @@ import com.gaoqiao.aiprompt.demos.service.UserService;
 import com.gaoqiao.aiprompt.demos.mapper.UserMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.util.DigestUtils;
 
 import javax.servlet.http.HttpServletRequest;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -83,6 +85,98 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
     }
 
     /**
+     * 用户注册（完整版）
+     */
+    @Override
+    public long userRegisterFull(String userAccount, String userPassword, String checkPassword,
+                                String userName, String email, String phone, Integer gender, String registerSource) {
+        // 1. 参数校验
+        if (StrUtil.hasBlank(userAccount, userPassword, checkPassword)) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "必填参数不能为空");
+        }
+
+        // 账号格式校验
+        if (userAccount.length() < 4 || userAccount.length() > 16) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "用户账号长度为4-16位");
+        }
+        if (!userAccount.matches("^[a-zA-Z0-9_]+$")) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "用户账号只能包含字母、数字和下划线");
+        }
+
+        // 密码格式校验
+        if (userPassword.length() < 8 || userPassword.length() > 20) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "密码长度为8-20位");
+        }
+        if (!userPassword.equals(checkPassword)) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "两次输入的密码不一致");
+        }
+
+        // 邮箱格式校验
+        if (StrUtil.isNotBlank(email) && !email.matches("^[A-Za-z0-9+_.-]+@(.+)$")) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "邮箱格式不正确");
+        }
+
+        // 手机号格式校验
+        if (StrUtil.isNotBlank(phone) && !phone.matches("^1[3-9]\\d{9}$")) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "手机号格式不正确");
+        }
+
+        // 2. 检查账号是否重复
+        QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+        queryWrapper.eq("userAccount", userAccount);
+        long count = this.baseMapper.selectCount(queryWrapper);
+        if (count > 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "账号已存在");
+        }
+
+        // 3. 检查邮箱是否重复
+        if (StrUtil.isNotBlank(email)) {
+            queryWrapper = new QueryWrapper<>();
+            queryWrapper.eq("email", email);
+            count = this.baseMapper.selectCount(queryWrapper);
+            if (count > 0) {
+                throw new BusinessException(ErrorCode.PARAMS_ERROR, "邮箱已被注册");
+            }
+        }
+
+        // 4. 检查手机号是否重复
+        if (StrUtil.isNotBlank(phone)) {
+            queryWrapper = new QueryWrapper<>();
+            queryWrapper.eq("phone", phone);
+            count = this.baseMapper.selectCount(queryWrapper);
+            if (count > 0) {
+                throw new BusinessException(ErrorCode.PARAMS_ERROR, "手机号已被注册");
+            }
+        }
+
+        // 5. 密码加密（使用BCrypt）
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        String encryptPassword = encoder.encode(userPassword);
+
+        // 6. 创建用户对象
+        User user = new User();
+        user.setUserAccount(userAccount);
+        user.setUserPassword(encryptPassword);
+        user.setUserName(StrUtil.isNotBlank(userName) ? userName : "用户" + userAccount);
+        user.setEmail(email);
+        user.setPhone(phone);
+        user.setGender(gender != null ? gender : 0);
+        user.setRegisterSource(StrUtil.isNotBlank(registerSource) ? registerSource : "web");
+        user.setUserRole(DEFAULT_ROLE);
+        user.setStatus(1); // 正常状态
+        user.setLoginCount(0);
+
+        // 7. 保存到数据库
+        boolean saveResult = this.save(user);
+        if (!saveResult) {
+            throw new BusinessException(ErrorCode.SYSTEM_ERROR, "注册失败，数据库错误");
+        }
+
+        log.info("用户注册成功，账号：{}, ID：{}", userAccount, user.getId());
+        return user.getId();
+    }
+
+    /**
      * 登录
      * @param userAccount  用户账户
      * @param userPassword 用户密码
@@ -92,30 +186,47 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
 
     @Override
     public LoginUserVO userLogin(String userAccount, String userPassword, HttpServletRequest request) {
-        // 1. 校验
+        // 1. 参数校验
         if (StrUtil.hasBlank(userAccount, userPassword)) {
-            throw new BusinessException(ErrorCode.PARAMS_ERROR, "参数为空");
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "账号和密码不能为空");
         }
         if (userAccount.length() < 4) {
-            throw new BusinessException(ErrorCode.PARAMS_ERROR, "账号错误");
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "账号格式错误");
         }
         if (userPassword.length() < 8) {
-            throw new BusinessException(ErrorCode.PARAMS_ERROR, "密码错误");
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "密码格式错误");
         }
-        // 2. 加密
-        String encryptPassword = getEncryptPassword(userPassword);
-        // 查询用户是否存在
+
+        // 2. 查询用户是否存在
         QueryWrapper<User> queryWrapper = new QueryWrapper<>();
         queryWrapper.eq("userAccount", userAccount);
-        queryWrapper.eq("userPassword", encryptPassword);
+        queryWrapper.eq("status", 1); // 只查询正常状态的用户
         User user = this.baseMapper.selectOne(queryWrapper);
+
         // 用户不存在
         if (user == null) {
-            log.info("user login failed, userAccount cannot match userPassword");
+            log.info("用户登录失败，账号不存在：{}", userAccount);
             throw new BusinessException(ErrorCode.PARAMS_ERROR, "用户不存在或密码错误");
         }
-        // 3. 记录用户的登录态
+
+        // 3. 验证密码
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        boolean passwordMatch = encoder.matches(userPassword, user.getUserPassword());
+
+        if (!passwordMatch) {
+            log.info("用户登录失败，密码错误：{}", userAccount);
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "用户不存在或密码错误");
+        }
+
+        // 4. 更新登录信息
+        user.setLastLoginTime(new Date());
+        user.setLoginCount(user.getLoginCount() + 1);
+        this.updateById(user);
+
+        // 5. 记录用户的登录态
         request.getSession().setAttribute(USER_LOGIN_STATE, user);
+
+        log.info("用户登录成功：{}", userAccount);
         return this.getLoginUserVO(user);
     }
 
@@ -138,15 +249,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
      */
     @Override
     public LoginUserVO getLoginUserVO(User user) {
-        LoginUserVO loginUserVo = new LoginUserVO();
-        loginUserVo.setId(user.getId());
-        loginUserVo.setUserAccount(user.getUserAccount());
-        loginUserVo.setUserRole(user.getUserRole());
-        loginUserVo.setUserName(user.getUserName());
-        loginUserVo.setUserAvatar(user.getUserAvatar());
-        loginUserVo.setUserProfile(user.getUserProfile());
-
-        return loginUserVo;
+        if (user == null) {
+            return null;
+        }
+        LoginUserVO loginUserVO = new LoginUserVO();
+        BeanUtils.copyProperties(user, loginUserVO);
+        // 不返回密码等敏感信息
+        return loginUserVO;
     }
 
     /**
@@ -251,10 +360,127 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User>
         return user != null && UserRoleEnum.getAdminValue().equals(user.getUserRole());
     }
 
+    /**
+     * 更新用户个人信息
+     */
+    @Override
+    public boolean updateUserProfile(Long userId, String userName, String userAvatar, String userProfile,
+                                   String email, String phone, Integer gender, Date birthday) {
+        if (userId == null || userId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "用户ID无效");
+        }
 
+        // 获取当前用户信息
+        User user = this.getById(userId);
+        if (user == null) {
+            throw new BusinessException(ErrorCode.NOT_FOUND_ERROR, "用户不存在");
+        }
+
+        // 检查邮箱是否被其他用户使用
+        if (StrUtil.isNotBlank(email) && !email.equals(user.getEmail())) {
+            QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+            queryWrapper.eq("email", email);
+            queryWrapper.ne("id", userId);
+            long count = this.baseMapper.selectCount(queryWrapper);
+            if (count > 0) {
+                throw new BusinessException(ErrorCode.PARAMS_ERROR, "邮箱已被其他用户使用");
+            }
+        }
+
+        // 检查手机号是否被其他用户使用
+        if (StrUtil.isNotBlank(phone) && !phone.equals(user.getPhone())) {
+            QueryWrapper<User> queryWrapper = new QueryWrapper<>();
+            queryWrapper.eq("phone", phone);
+            queryWrapper.ne("id", userId);
+            long count = this.baseMapper.selectCount(queryWrapper);
+            if (count > 0) {
+                throw new BusinessException(ErrorCode.PARAMS_ERROR, "手机号已被其他用户使用");
+            }
+        }
+
+        // 更新用户信息
+        User updateUser = new User();
+        updateUser.setId(userId);
+        if (StrUtil.isNotBlank(userName)) {
+            updateUser.setUserName(userName);
+        }
+        if (StrUtil.isNotBlank(userAvatar)) {
+            updateUser.setUserAvatar(userAvatar);
+        }
+        if (StrUtil.isNotBlank(userProfile)) {
+            updateUser.setUserProfile(userProfile);
+        }
+        if (StrUtil.isNotBlank(email)) {
+            updateUser.setEmail(email);
+        }
+        if (StrUtil.isNotBlank(phone)) {
+            updateUser.setPhone(phone);
+        }
+        if (gender != null) {
+            updateUser.setGender(gender);
+        }
+        if (birthday != null) {
+            updateUser.setBirthday(birthday);
+        }
+        updateUser.setEditTime(new Date());
+
+        boolean result = this.updateById(updateUser);
+        if (result) {
+            log.info("用户信息更新成功，用户ID：{}", userId);
+        }
+        return result;
+    }
+
+    /**
+     * 修改用户密码
+     */
+    @Override
+    public boolean changePassword(Long userId, String oldPassword, String newPassword) {
+        if (userId == null || userId <= 0) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "用户ID无效");
+        }
+
+        if (StrUtil.hasBlank(oldPassword, newPassword)) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "密码不能为空");
+        }
+
+        if (newPassword.length() < 8 || newPassword.length() > 20) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "新密码长度为8-20位");
+        }
+
+        // 获取当前用户信息
+        User user = this.getById(userId);
+        if (user == null) {
+            throw new BusinessException(ErrorCode.NOT_FOUND_ERROR, "用户不存在");
+        }
+
+        // 验证原密码
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        boolean passwordMatch = encoder.matches(oldPassword, user.getUserPassword());
+
+        if (!passwordMatch) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "原密码错误");
+        }
+
+        // 检查新密码是否与原密码相同
+        if (encoder.matches(newPassword, user.getUserPassword())) {
+            throw new BusinessException(ErrorCode.PARAMS_ERROR, "新密码不能与原密码相同");
+        }
+
+        // 加密新密码
+        String encryptedNewPassword = encoder.encode(newPassword);
+
+        // 更新密码
+        User updateUser = new User();
+        updateUser.setId(userId);
+        updateUser.setUserPassword(encryptedNewPassword);
+        updateUser.setEditTime(new Date());
+
+        boolean result = this.updateById(updateUser);
+        if (result) {
+            log.info("用户密码修改成功，用户ID：{}", userId);
+        }
+        return result;
+    }
 
 }
-
-
-
-

@@ -1,17 +1,21 @@
 #about {
     width: 100%;
     min-height: calc(100vh - 68px - 68px);
-    background-color: #f8f8f8;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #about .description {
     width: 100%;
-    height: 25rem;
+    min-height: 25rem;
     background-color: var(--primary-color);
     display: flex;
     flex-direction: column;
     align-items: center;
     position: relative;
+    padding: 2rem;
+    transition: background-color 0.3s ease;
 }
 
 #about .description .description-title {
@@ -23,45 +27,60 @@
 }
 
 #about .description-content {
-    width: 50%;
+    width: 80%;
+    max-width: 600px;
     margin-top: 1rem;
     line-height: 1.9;
-    text-align: left;
-
+    text-align: center;
+    color: var(--text-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: color 0.3s ease;
 }
 
 #about .creator-info {
     margin-top: 2rem;
     font-size: 16px;
     line-height: 1.6;
+    color: var(--text-color);
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    transition: color 0.3s ease;
 }
 
 #about .note {
     margin-top: 2rem;
     font-size: 14px;
-    color: #666;
+    color: var(--seconday-font-color);
+    transition: color 0.3s ease;
 }
 
 #about .maker {
     position: absolute;
     z-index: 1000;
     bottom: -20rem;
-    width: 60%;
+    width: 80%;
+    max-width: 800px;
     min-height: 20rem;
     margin: 0 auto;
-    background-color: #fff;
-    border: 1px solid #ccc;
-    box-shadow: 0 0 10px #ccc;
+    background-color: var(--card-background);
+    border: 1px solid var(--border-color);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
     padding: 20px;
     margin-bottom: 2rem;
+    color: var(--text-color);
+    transition: all 0.3s ease;
+}
+
+/* 黑夜模式下的阴影效果 */
+body.dark-theme #about .maker {
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
 }
 
 #about .maker-content {
     line-height: 1.8;
     margin-top: 1rem;
+    color: var(--text-color);
+    transition: color 0.3s ease;
 }
 
 #about .button-group {

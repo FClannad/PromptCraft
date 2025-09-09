@@ -59,6 +59,12 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 16px;
+}
+
+#GlobalHeader .theme-switch {
+    display: flex;
+    align-items: center;
 }
 
 #GlobalHeader .user .user-info {

@@ -1,7 +1,9 @@
 #home {
     width: 100%;
     min-height: calc(100vh - 68px - 68px);
-    background-color: #f8f8f8;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 #home .description {

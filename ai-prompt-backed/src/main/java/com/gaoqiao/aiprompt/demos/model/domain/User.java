@@ -7,26 +7,27 @@ import java.util.Date;
 import lombok.Data;
 
 /**
- * 用户
+ * 用户实体类
  * @TableName user
+ * @author PromptCraft
  */
 @TableName(value ="user")
 @Data
 public class User implements Serializable {
     /**
-     * id
+     * 用户ID
      */
     @TableId(value = "id", type = IdType.AUTO)
     private Long id;
 
     /**
-     * 账号
+     * 用户账号
      */
     @TableField(value = "userAccount")
     private String userAccount;
 
     /**
-     * 密码
+     * 用户密码（加密）
      */
     @TableField(value = "userPassword")
     private String userPassword;
@@ -38,7 +39,7 @@ public class User implements Serializable {
     private String userName;
 
     /**
-     * 用户头像
+     * 用户头像URL
      */
     @TableField(value = "userAvatar")
     private String userAvatar;
@@ -54,6 +55,54 @@ public class User implements Serializable {
      */
     @TableField(value = "userRole")
     private String userRole;
+
+    /**
+     * 手机号
+     */
+    @TableField(value = "phone")
+    private String phone;
+
+    /**
+     * 邮箱
+     */
+    @TableField(value = "email")
+    private String email;
+
+    /**
+     * 性别：0-未知，1-男，2-女
+     */
+    @TableField(value = "gender")
+    private Integer gender;
+
+    /**
+     * 生日
+     */
+    @TableField(value = "birthday")
+    private Date birthday;
+
+    /**
+     * 注册来源：web/mobile/wechat/qq
+     */
+    @TableField(value = "registerSource")
+    private String registerSource;
+
+    /**
+     * 最后登录时间
+     */
+    @TableField(value = "lastLoginTime")
+    private Date lastLoginTime;
+
+    /**
+     * 登录次数
+     */
+    @TableField(value = "loginCount")
+    private Integer loginCount;
+
+    /**
+     * 账号状态：0-禁用，1-正常
+     */
+    @TableField(value = "status")
+    private Integer status;
 
     /**
      * 编辑时间
@@ -74,7 +123,7 @@ public class User implements Serializable {
     private Date updateTime;
 
     /**
-     * 是否删除
+     * 是否删除：0-未删除，1-已删除
      */
     @TableLogic
     @TableField(value = "isDelete")
