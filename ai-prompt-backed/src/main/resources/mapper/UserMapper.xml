@@ -4,7 +4,7 @@
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.gaoqiao.gojback.demos.mapper.UserMapper">
 
-    <resultMap id="BaseResultMap" type="com.gaoqiao.aiprompt.demos.model.domain.User">
+    <resultMap id="BaseResultMap" type="com.aiprompt.demos.model.domain.User">
             <id property="id" column="id" />
             <result property="userAccount" column="userAccount" />
             <result property="userPassword" column="userPassword" />

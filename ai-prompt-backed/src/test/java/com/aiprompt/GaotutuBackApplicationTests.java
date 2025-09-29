@@ -1,0 +1,13 @@
+package com.aiprompt;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class GaotutuBackApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}

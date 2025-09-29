@@ -57,8 +57,25 @@ export async function updateUser(userData) {
 /**
  * 删除用户
  * @param {number} id 用户ID
- * @returns 
+ * @returns
  */
 export async function deleteUser(id) {
     return await MyAxios.post("/user/delete", { id })
+}
+
+/**
+ * 获取用户统计数据
+ * @returns
+ */
+export async function getUserStats() {
+    return await MyAxios.get("/user/stats")
+}
+
+/**
+ * 获取最近注册的用户
+ * @param {number} limit 限制数量
+ * @returns
+ */
+export async function getRecentUsers(limit = 10) {
+    return await MyAxios.get(`/user/recent?limit=${limit}`)
 }

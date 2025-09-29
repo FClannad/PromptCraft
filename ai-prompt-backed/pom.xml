@@ -147,7 +147,7 @@
                 <artifactId>spring-boot-maven-plugin</artifactId>
                 <version>${spring-boot.version}</version>
                 <configuration>
-                    <mainClass>com.gaoqiao.aiprompt.AiPromptBackApplication</mainClass>
+                    <mainClass>com.aiprompt.AiPromptBackApplication</mainClass>
                 </configuration>
                 <executions>
                     <execution>

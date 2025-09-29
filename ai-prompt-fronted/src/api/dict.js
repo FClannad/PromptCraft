@@ -39,8 +39,25 @@ export async function updateDict(dictData) {
 /**
  * 删除字典
  * @param {number} id 字典ID
- * @returns 
+ * @returns
  */
 export async function deleteDict(id) {
     return await MyAxios.post("/dict/delete", { id })
+}
+
+/**
+ * 获取模板统计数据
+ * @returns
+ */
+export async function getDictStats() {
+    return await MyAxios.get("/dict/stats")
+}
+
+/**
+ * 获取热门模板
+ * @param {number} limit 限制数量
+ * @returns
+ */
+export async function getPopularDicts(limit = 10) {
+    return await MyAxios.get(`/dict/popular?limit=${limit}`)
 }

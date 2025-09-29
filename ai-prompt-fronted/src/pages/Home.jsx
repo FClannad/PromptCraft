@@ -38,6 +38,7 @@ export default function Home() {
                 <div className="button-group">
                     <Button type="primary" onClick={handleStartChat}>开始对话</Button>
                     <Button onClick={handleGoAbout}>了解更多</Button>
+                    <Button type="dashed" onClick={() => navigate('/admin/login')}>管理员入口</Button>
                 </div>
                 <div className="tips">
                     <img src="/src/assets/礼物.png" alt="礼物" width={16} className="tips-icon" />

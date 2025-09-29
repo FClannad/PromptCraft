@@ -1,7 +1,8 @@
 import './UserManager.css'
-import { Button, Form, Input, Modal, Space, Table, message } from 'antd'
+import { Button, Form, Input, Modal, Space, Table, message, Select, Tag, Popconfirm } from 'antd'
 import { useEffect, useState } from 'react'
 import { addUser, deleteUser, getUserList, updateUser } from '../../api/user'
+import { PlusOutlined, SearchOutlined, ReloadOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons'
 
 export default function UserManager() {
     const [data, setData] = useState([])
@@ -35,6 +36,11 @@ export default function UserManager() {
             title: '角色',
             dataIndex: 'userRole',
             key: 'userRole',
+            render: (role) => (
+                <Tag className={`user-role-tag ${role === 'admin' ? 'user-role-admin' : 'user-role-user'}`}>
+                    {role === 'admin' ? '管理员' : '普通用户'}
+                </Tag>
+            ),
         },
         {
             title: '创建时间',
@@ -46,14 +52,30 @@ export default function UserManager() {
             key: 'action',
             render: (_, record) => (
                 <Space size="middle">
-                    <Button type="link" onClick={() => showModal(record)}>编辑</Button>
                     <Button
-                        type="link"
-                        danger
-                        onClick={() => handleDelete(record.id)}
+                        type="primary"
+                        size="small"
+                        icon={<EditOutlined />}
+                        onClick={() => showModal(record)}
                     >
-                        删除
+                        编辑
                     </Button>
+                    <Popconfirm
+                        title="确认删除"
+                        description="确定要删除这个用户吗？"
+                        onConfirm={() => handleDelete(record.id)}
+                        okText="确定"
+                        cancelText="取消"
+                    >
+                        <Button
+                            type="primary"
+                            danger
+                            size="small"
+                            icon={<DeleteOutlined />}
+                        >
+                            删除
+                        </Button>
+                    </Popconfirm>
                 </Space>
             ),
         },
@@ -138,30 +160,65 @@ export default function UserManager() {
 
     return (
         <div className="user-manager">
+            {/* 页面标题 */}
+            <div className="user-manager-header">
+                <h1 className="user-manager-title">用户管理</h1>
+                <Button
+                    type="primary"
+                    icon={<PlusOutlined />}
+                    onClick={() => showModal()}
+                    size="large"
+                >
+                    添加用户
+                </Button>
+            </div>
+
+            {/* 搜索栏 */}
             <div className="search-bar">
-                <Form form={form} onFinish={handleSearch} layout="inline">
-                    <Form.Item name="userAccount">
-                        <Input placeholder="账号" />
+                <Form form={form} onFinish={handleSearch} className="search-form">
+                    <Form.Item name="userAccount" label="账号">
+                        <Input placeholder="请输入账号" />
                     </Form.Item>
-                    <Form.Item name="userName">
-                        <Input placeholder="昵称" />
+                    <Form.Item name="userName" label="昵称">
+                        <Input placeholder="请输入昵称" />
                     </Form.Item>
-                    <Space>
-                        <Button type="primary" htmlType="submit">搜索</Button>
-                        <Button onClick={handleReset}>重置</Button>
-                        <Button type="primary" onClick={() => showModal()}>添加用户</Button>
-                    </Space>
+                    <Form.Item name="userRole" label="角色">
+                        <Select placeholder="请选择角色" allowClear>
+                            <Select.Option value="admin">管理员</Select.Option>
+                            <Select.Option value="user">普通用户</Select.Option>
+                        </Select>
+                    </Form.Item>
+                    <div className="search-buttons">
+                        <Button type="primary" htmlType="submit" icon={<SearchOutlined />}>
+                            搜索
+                        </Button>
+                        <Button onClick={handleReset} icon={<ReloadOutlined />}>
+                            重置
+                        </Button>
+                    </div>
                 </Form>
             </div>
-            <Table
-                columns={columns}
-                dataSource={data}
-                rowKey="id"
-                loading={loading}
-                pagination={pagination}
-                onChange={(pagination) => setPagination(pagination)}
-            />
 
+            {/* 用户表格 */}
+            <div className="user-table-container">
+                <Table
+                    columns={columns}
+                    dataSource={data}
+                    rowKey="id"
+                    loading={loading}
+                    pagination={{
+                        ...pagination,
+                        showSizeChanger: true,
+                        showQuickJumper: true,
+                        showTotal: (total) => `共 ${total} 条记录`,
+                        onChange: (page, pageSize) => {
+                            setPagination({ ...pagination, current: page, pageSize })
+                        },
+                    }}
+                />
+            </div>
+
+            {/* 用户编辑模态框 */}
             <Modal
                 cancelText="取消"
                 okText="确定"
@@ -169,6 +226,8 @@ export default function UserManager() {
                 open={isModalOpen}
                 onOk={handleOk}
                 onCancel={handleCancel}
+                className="user-modal"
+                width={600}
             >
                 <Form form={form} layout="vertical">
                     <Form.Item
@@ -196,8 +255,12 @@ export default function UserManager() {
                     <Form.Item
                         name="userRole"
                         label="角色"
+                        rules={[{ required: true, message: '请选择角色' }]}
                     >
-                        <Input />
+                        <Select placeholder="请选择角色">
+                            <Select.Option value="user">普通用户</Select.Option>
+                            <Select.Option value="admin">管理员</Select.Option>
+                        </Select>
                     </Form.Item>
                 </Form>
             </Modal>

@@ -74,24 +74,8 @@ export default function Navbar() {
         }
     ];
 
-    // 管理员专用菜单
-    const adminNavContent = [
-        {
-            title: '用户管理',
-            icon: '/src/assets/用户.png',
-            path: '/user/manager'
-        },
-        {
-            title: '模板管理',
-            icon: '/src/assets/模板.png',
-            path: '/dict/manager'
-        }
-    ];
-
     // 根据用户角色决定显示的导航菜单
-    const navContent = isLogin && user?.userRole === 'admin'
-        ? [...baseNavContent, ...adminNavContent]
-        : baseNavContent;
+    const navContent = baseNavContent;
 
 
     const handleLogout = async () => {

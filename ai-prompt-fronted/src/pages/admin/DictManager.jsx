@@ -1,7 +1,8 @@
 import './DictManager.css'
-import { Button, Form, Input, Modal, Select, Space, Table, message } from 'antd'
+import { Button, Form, Input, Modal, Select, Space, Table, message, Tag, Popconfirm } from 'antd'
 import { useEffect, useState } from 'react'
 import { addDict, deleteDict, getCategories, getPromptList, updateDict } from '../../api/dict'
+import { PlusOutlined, SearchOutlined, ReloadOutlined, EditOutlined, DeleteOutlined } from '@ant-design/icons'
 
 export default function DictManager() {
     const [data, setData] = useState([])
@@ -31,11 +32,36 @@ export default function DictManager() {
             title: '分类',
             dataIndex: 'category',
             key: 'category',
+            render: (category) => (
+                <Tag className="dict-category-tag">{category}</Tag>
+            ),
         },
         {
             title: '标签',
             dataIndex: 'tags',
             key: 'tags',
+            render: (tags) => (
+                <div className="dict-tags">
+                    {Array.isArray(tags) ? tags.map((tag, index) => (
+                        <Tag key={index} color="blue">{tag}</Tag>
+                    )) : (
+                        typeof tags === 'string' ?
+                        tags.split(',').map((tag, index) => (
+                            <Tag key={index} color="blue">{tag.trim()}</Tag>
+                        )) : null
+                    )}
+                </div>
+            ),
+        },
+        {
+            title: '内容预览',
+            dataIndex: 'content',
+            key: 'content',
+            render: (content) => (
+                <div className="dict-content-preview" title={content}>
+                    {content}
+                </div>
+            ),
         },
         {
             title: '创建时间',
@@ -47,14 +73,30 @@ export default function DictManager() {
             key: 'action',
             render: (_, record) => (
                 <Space size="middle">
-                    <Button type="link" onClick={() => showModal(record)}>编辑</Button>
                     <Button
-                        type="link"
-                        danger
-                        onClick={() => handleDelete(record.id)}
+                        type="primary"
+                        size="small"
+                        icon={<EditOutlined />}
+                        onClick={() => showModal(record)}
                     >
-                        删除
+                        编辑
                     </Button>
+                    <Popconfirm
+                        title="确认删除"
+                        description="确定要删除这个模板吗？"
+                        onConfirm={() => handleDelete(record.id)}
+                        okText="确定"
+                        cancelText="取消"
+                    >
+                        <Button
+                            type="primary"
+                            danger
+                            size="small"
+                            icon={<DeleteOutlined />}
+                        >
+                            删除
+                        </Button>
+                    </Popconfirm>
                 </Space>
             ),
         },
